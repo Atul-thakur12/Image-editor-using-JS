@@ -4,12 +4,14 @@
     --bg-primary-color: rgb(17, 17, 17);
     --bg-secondary-color: rgb(34, 34, 34);
     --bg-active-color: rgb(233, 233, 233);
+    --bg-danger-color: rgb(145, 27, 27);
+    --bg-succuss-color: rgb(11, 110, 11);
 
     /* text color */
     --text-primary-color: rgb(237, 237, 237);
-    --text-primary-color: rgb(200, 200, 200);
-    --text-primary-color: rgb(150, 150, 150);
-    --text-primary-color: rgb(24, 24, 24);
+    --text-secondary-color: rgb(200, 200, 200);
+    --text-tertiary-color: rgb(150, 150, 150);
+    --text-active-color: rgb(24, 24, 24);
 
     /* paddings*/
     --padding-sm: 0.5rem;
