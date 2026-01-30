@@ -93,11 +93,22 @@ main section .bottom .placeholder p {
     font-size: var(--font-size-lg);
 }
 
-main section .right{
+/* main section .right{
     display: flex;
     flex-direction: column;
     gap: var(--gutter-md);
+} */
+
+main section .right {
+    width: 30%;
+    background-color: var(--bg-secondary-color);
+    padding: var(--padding-lg);
+    border-radius: var(--border-radius-lg);
+
+    height: 85vh;        /* fixed panel height */
+    overflow-y: auto;     /* scroll only inside the right panel */
 }
+
 
 main section .right .filters{
     display: flex;
@@ -134,12 +145,31 @@ main section .right .filter input::-webkit-slider-thumb {
     margin-top: -8.5px;
 }
 
-main canvas {
+canvas {
     /* background-color: red; */
     max-width: 90%;
     max-height: 80vh;
     display: none;
 }
+
+/* .presets{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gutter-sm);
+} */
+
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+.presets .btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+}
+
 
 
 

@@ -60,6 +60,7 @@ const imageInput = document.querySelector("#image-input");
 const canvasCtx = imageCanvas.getContext("2d");
 const resetButton = document.querySelector("#reset-btn");
 const downloadButton = document.querySelector("#download-btn");
+const presetsContainer = document.querySelector(".presets");
 
 let currentImage = null;
 
@@ -207,4 +208,146 @@ downloadButton.addEventListener("click", () => {
   link.download = "edited-image.png";
   link.href = imageCanvas.toDataURL();
   link.click();
+});
+
+const presets = {
+  drama: {
+    brightness: 90,
+    contrast: 140,
+    saturation: 120,
+    hueRotation: 0,
+    blur: 0,
+    grayscale: 0,
+    sepia: 10,
+    opacity: 100,
+    invert: 0,
+  },
+
+  vintage: {
+    brightness: 110,
+    contrast: 90,
+    saturation: 80,
+    hueRotation: 15,
+    blur: 0,
+    grayscale: 10,
+    sepia: 40,
+    opacity: 100,
+    invert: 0,
+  },
+
+  oldSchool: {
+    brightness: 100,
+    contrast: 110,
+    saturation: 0,
+    hueRotation: 0,
+    blur: 0,
+    grayscale: 70,
+    sepia: 20,
+    opacity: 100,
+    invert: 0,
+  },
+
+  cinematic: {
+    brightness: 85,
+    contrast: 130,
+    saturation: 110,
+    hueRotation: -10,
+    blur: 0,
+    grayscale: 0,
+    sepia: 20,
+    opacity: 100,
+    invert: 0,
+  },
+
+  warmGlow: {
+    brightness: 105,
+    contrast: 95,
+    saturation: 130,
+    hueRotation: 20,
+    blur: 0,
+    grayscale: 0,
+    sepia: 25,
+    opacity: 100,
+    invert: 0,
+  },
+
+  coolFade: {
+    brightness: 95,
+    contrast: 90,
+    saturation: 85,
+    hueRotation: 200,
+    blur: 0,
+    grayscale: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  hdrBoost: {
+    brightness: 100,
+    contrast: 160,
+    saturation: 150,
+    hueRotation: 0,
+    blur: 0,
+    grayscale: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  blackAndWhite: {
+    brightness: 110,
+    contrast: 130,
+    saturation: 0,
+    hueRotation: 0,
+    blur: 0,
+    grayscale: 100,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  retroFilm: {
+    brightness: 105,
+    contrast: 95,
+    saturation: 90,
+    hueRotation: 10,
+    blur: 1,
+    grayscale: 5,
+    sepia: 35,
+    opacity: 100,
+    invert: 0,
+  },
+
+  matte: {
+    brightness: 110,
+    contrast: 80,
+    saturation: 90,
+    hueRotation: 0,
+    blur: 0,
+    grayscale: 5,
+    sepia: 10,
+    opacity: 100,
+    invert: 0,
+  },
+};
+
+Object.keys(presets).forEach((presetName) => {
+  const presetButton = document.createElement("button");
+  presetButton.classList.add("btn");
+  presetButton.innerText = presetName;
+  presetsContainer.appendChild(presetButton);
+
+  presetButton.addEventListener("click", () => {
+    const preset = presets[presetName];
+
+    Object.keys(preset).forEach((filterName) => {
+      filters[filterName].value = preset[filterName];
+    });
+
+    applyFilters();
+
+    filtersContainers.innerHTML = "";
+    createFilters();
+  });
 });
